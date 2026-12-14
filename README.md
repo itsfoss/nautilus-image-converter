@@ -105,7 +105,7 @@ The converter is a small Python program. It doesn't use any online service, so y
 | [Pillow](https://python-pillow.github.io/) with [libwebp](https://developers.google.com/speed/webp) | Reading the images, resizing them and encoding the WebP files. libwebp is Google's WebP library, the same encoder Squoosh uses. |
 | [nautilus-python](https://gitlab.gnome.org/GNOME/nautilus-python) | Adding the Convert to WebP option to the right-click menu |
 
-You need libadwaita 1.6 or newer. That means Ubuntu 24.10, Fedora 41, Debian 13 or newer. I've tested it on Ubuntu with Nautilus 50.
+You need libadwaita 1.5 or newer. That means Ubuntu 24.04, Fedora 40, Debian 13 or newer. On libadwaita 1.5, the preview uses the older GTK loading spinner. I've tested it on Ubuntu with Nautilus 50.
 
 ## Installing
 

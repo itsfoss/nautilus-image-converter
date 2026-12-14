@@ -27,6 +27,13 @@ from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gsk, Gtk, Pango  # noqa
 
 from PIL import Image, ImageOps, ImageSequence  # noqa: E402
 
+def make_spinner(**props):
+    """Adw.Spinner on libadwaita 1.6+, Gtk.Spinner on older (Ubuntu 24.04)."""
+    if hasattr(Adw, "Spinner"):
+        return Adw.Spinner(**props)
+    return Gtk.Spinner(spinning=True, **props)
+
+
 APP_ID = "com.itsfoss.NautilusImageConverter"
 CONFIG = Path(GLib.get_user_config_dir()) / "nautilus-image-converter.json"
 
@@ -442,10 +449,10 @@ class ConvertWindow(Adw.ApplicationWindow):
                             margin_top=8, margin_start=8, margin_end=8,
                             can_target=False)
             overlay.add_overlay(tag)
-        self.spinner = Adw.Spinner(halign=Gtk.Align.CENTER,
-                                   valign=Gtk.Align.CENTER,
-                                   width_request=32, height_request=32,
-                                   can_target=False)
+        self.spinner = make_spinner(halign=Gtk.Align.CENTER,
+                                    valign=Gtk.Align.CENTER,
+                                    width_request=32, height_request=32,
+                                    can_target=False)
         overlay.add_overlay(self.spinner)
         prev_box.append(overlay)
 

@@ -35,11 +35,11 @@ if [ "$mode" = uninstall ]; then
 fi
 
 missing=()
-python3 - <<'EOF' || missing+=("GTK 4 and libadwaita 1.6+ for Python (PyGObject)")
+python3 - <<'EOF' || missing+=("GTK 4 and libadwaita 1.5+ for Python (PyGObject)")
 import gi
 gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")
 from gi.repository import Adw
-assert (Adw.get_major_version(), Adw.get_minor_version()) >= (1, 6)
+assert (Adw.get_major_version(), Adw.get_minor_version()) >= (1, 5)
 EOF
 python3 -c "from PIL import features; assert features.check('webp')" 2>/dev/null \
   || missing+=("Pillow with WebP support")
