@@ -2,17 +2,15 @@
 
 Nautilus Image Converter adds a Convert to WebP option to the right-click menu of the Nautilus file manager. You pick the quality, optionally resize or rename the image, compare the result with the original, and save it as WebP next to the original file.
 
-If you have used Squoosh, you'll feel at home. It's the same idea, just a right-click away and without opening a browser.
-
 ![The Convert to WebP dialog with the before and after comparison](screenshots/dialog.webp)
 
 ## Why I made this
 
-I write tutorials, which means I take lots of screenshots. On my HiDPI screen, a single screenshot is often around 1 MB. That's too heavy for a web page, especially when a tutorial has several of them.
+I write tutorials, which means I take lots of screenshots. On my HiDPI screen, a single screenshot is often more than 1 MB. That's too heavy for a web page, especially when a tutorial has several of them.
 
 WebP images are a lot smaller and don't lose much quality. Until now, I used the Squoosh web app to convert my screenshots. It does the job well, but it meant leaving the file manager, opening a browser tab and dragging in one image at a time.
 
-So I made a tool that works like Squoosh, right from the file manager. I right-click a screenshot, check the preview, and click Convert. That's it.
+So I made a tool that works like Squoosh, right from the file manager. I right-click a screenshot, check the preview for quality and file size, and click Convert. That's it.
 
 ## Who is it for?
 
@@ -205,7 +203,7 @@ HEIC and AVIF images aren't supported, because Pillow can't open them without ex
 
 ## AI assistance
 
-I used AI assistance while building this tool and writing this README. I've tested it on my own Ubuntu system.
+I used AI assistance while building this tool. I've tested it on my own Ubuntu system.
 
 ## License
 
