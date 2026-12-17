@@ -4,9 +4,19 @@ Nautilus Image Converter adds a Convert to WebP option to the right-click menu o
 
 ![The Convert to WebP dialog with the before and after comparison](screenshots/dialog.webp)
 
+## Table of contents
+
+- [Why I made this](#why-i-made-this)
+- [Who is it for?](#who-is-it-for)
+- [How to use it](#how-to-use-it)
+- [Installing](#installing)
+- [Uninstalling](#uninstalling)
+- [What it uses under the hood](#what-it-uses-under-the-hood)
+- [Known limitations](#known-limitations)
+
 ## Why I made this
 
-I write tutorials, which means I take lots of screenshots. On my HiDPI screen, a single screenshot is often more than 1 MB. That's too heavy for a web page, especially when a tutorial has several of them.
+I write tutorials for [It's FOSS](https://itsfoss.com/), which means I take lots of screenshots. On my HiDPI screen, a single screenshot is often more than 1 MB. That's too heavy for a web page, especially when a tutorial has several of them.
 
 WebP images are a lot smaller and don't lose much quality. Until now, I used the Squoosh web app to convert my screenshots. It does the job well, but it meant leaving the file manager, opening a browser tab and dragging in one image at a time.
 
@@ -92,42 +102,57 @@ Click Convert. The WebP files are saved in the same folder as the originals. You
 
 ![The dialog after converting an image](screenshots/converted.webp)
 
-## What it uses under the hood
-
-The converter is a small Python program. It doesn't use any online service, so your images never leave your computer.
-
-| Tool | What it's used for |
-|---|---|
-| [Python 3](https://www.python.org/) | The language the converter is written in |
-| [GTK 4](https://www.gtk.org/) and [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/) through [PyGObject](https://pygobject.gnome.org/) | The dialog, so that it looks like the rest of your GNOME apps |
-| [Pillow](https://python-pillow.github.io/) with [libwebp](https://developers.google.com/speed/webp) | Reading the images, resizing them and encoding the WebP files. libwebp is Google's WebP library, the same encoder Squoosh uses. |
-| [nautilus-python](https://gitlab.gnome.org/GNOME/nautilus-python) | Adding the Convert to WebP option to the right-click menu |
-
-You need libadwaita 1.6 or newer. That means Ubuntu 24.10, Fedora 41, Debian 13 or newer. I've tested it on Ubuntu with Nautilus 50.
-
 ## Installing
 
-### Step 1: Install the dependencies
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/G2G62FGEK)
+
+### Ubuntu, Debian and their derivatives
+
+Download the latest `.deb` file from the [releases page](https://github.com/itsfoss/nautilus-image-converter/releases/latest). 
+
+I presume that you know how to [install an application from deb file](https://itsfoss.com/install-deb-files-ubuntu/). Just download it and open it with app center.
+
+Alternatively, open a terminal in the folder where you saved it and install it with:
+
+```bash
+sudo apt install ./nautilus-image-converter_1.0.0_all.deb
+```
+
+This installs the dependencies too. Nautilus loads extensions only when it starts, so close it with:
+
+```bash
+nautilus -q
+```
+
+Open Nautilus again, right-click an image, and you'll see Convert to WebP….
+
+If you installed the converter with `install.sh` earlier, run `./install.sh --uninstall` first. Otherwise, you may see the option twice in the menu.
+
+### Other distributions
+
+Here, you install the dependencies yourself and then run the install script from this repository. It works on Ubuntu and Debian too, if you don't want to use the `.deb` file.
+
+#### Step 1: Install the dependencies
 
 On Ubuntu, Debian and their derivatives:
 
 ```bash
-sudo apt install python3-gi gir1.2-adw-1 python3-pil python3-nautilus
+sudo apt install python3-gi python3-gi-cairo gir1.2-adw-1 python3-pil python3-nautilus
 ```
 
 On Fedora:
 
 ```bash
-sudo dnf install python3-gobject libadwaita python3-pillow nautilus-python
+sudo dnf install python3-gobject python3-cairo libadwaita python3-pillow nautilus-python
 ```
 
 On Arch Linux:
 
 ```bash
-sudo pacman -S python-gobject libadwaita python-pillow python-nautilus
+sudo pacman -S python-gobject python-cairo libadwaita python-pillow python-nautilus
 ```
 
-### Step 2: Run the installer
+#### Step 2: Run the installer
 
 Clone the repository and run the install script:
 
@@ -139,15 +164,13 @@ cd nautilus-image-converter
 
 The script checks the dependencies first and tells you if something is missing. It copies the files to `~/.local/share/nautilus-image-converter` and adds the extension for your user only, so you don't need sudo.
 
-### Step 3: Restart Nautilus
+#### Step 3: Restart Nautilus
 
-Nautilus loads extensions only when it starts, so close it with:
+Close Nautilus so that it picks up the extension:
 
 ```bash
 nautilus -q
 ```
-
-Open Nautilus again, right-click an image, and you'll see Convert to WebP….
 
 If you'd rather keep the files in the cloned folder so that a `git pull` updates the tool, use `./install.sh --link` instead.
 
@@ -186,7 +209,14 @@ Now right-click an image and go to Scripts -> Convert to WebP. If the Scripts su
 
 ## Uninstalling
 
-Run the installer with the `--uninstall` option, then restart Nautilus:
+If you installed the `.deb` file, remove it with:
+
+```bash
+sudo apt remove nautilus-image-converter
+nautilus -q
+```
+
+If you used the install script, run it with the `--uninstall` option, then restart Nautilus:
 
 ```bash
 ./install.sh --uninstall
@@ -194,6 +224,19 @@ nautilus -q
 ```
 
 Your saved settings stay in `~/.config/nautilus-image-converter.json`. Delete that file too if you want a clean slate.
+
+## What it uses under the hood
+
+The converter is a small Python program. It doesn't use any online service, so your images never leave your computer.
+
+| Tool | What it's used for |
+|---|---|
+| [Python 3](https://www.python.org/) | The language the converter is written in |
+| [GTK 4](https://www.gtk.org/) and [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/) through [PyGObject](https://pygobject.gnome.org/) | The dialog, so that it looks like the rest of your GNOME apps |
+| [Pillow](https://python-pillow.github.io/) with [libwebp](https://developers.google.com/speed/webp) | Reading the images, resizing them and encoding the WebP files. libwebp is Google's WebP library, the same encoder Squoosh uses. |
+| [nautilus-python](https://gitlab.gnome.org/GNOME/nautilus-python) | Adding the Convert to WebP option to the right-click menu |
+
+You need libadwaita 1.6 or newer. That means Ubuntu 24.10, Fedora 41, Debian 13 or newer. I've tested it on Ubuntu with Nautilus 50.
 
 ## Known limitations
 

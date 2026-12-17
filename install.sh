@@ -41,6 +41,8 @@ gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")
 from gi.repository import Adw
 assert (Adw.get_major_version(), Adw.get_minor_version()) >= (1, 6)
 EOF
+python3 -c "import gi; gi.require_foreign('cairo')" 2>/dev/null \
+  || missing+=("Cairo support for PyGObject (python3-gi-cairo, python-cairo)")
 python3 -c "from PIL import features; assert features.check('webp')" 2>/dev/null \
   || missing+=("Pillow with WebP support")
 if [ "$mode" = extension ]; then

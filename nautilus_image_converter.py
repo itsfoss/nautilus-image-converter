@@ -2,7 +2,8 @@
 
 It launches image_converter.py (the dialog, kept next to this file) with the
 selected files. install.sh links this into
-~/.local/share/nautilus-python/extensions/. Run `nautilus -q` afterwards.
+~/.local/share/nautilus-python/extensions/ and the .deb package into
+/usr/share/nautilus-python/extensions/. Run `nautilus -q` afterwards.
 Needs: python3-nautilus.
 """
 
@@ -18,7 +19,7 @@ except ValueError:  # nautilus-python before 4.1 (Nautilus 43-46)
     gi.require_version("Nautilus", "4.0")
 from gi.repository import GObject, Nautilus  # noqa: E402
 
-# Resolve the symlink so convert.py is found next to the real file.
+# Resolve the symlink so image_converter.py is found next to the real file.
 CONVERT = Path(os.path.realpath(__file__)).with_name("image_converter.py")
 
 SUPPORTED = {
